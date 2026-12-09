@@ -1,3 +1,7 @@
+# 2026-12-09 (2.7.1)
+
+* Fix an issue with the `display_field_name` not being included in the `only_fields` list when `property_names` is set, which could lead to missing fields in the output.
+
 # 2026-11-27 (2.7.0)
 
 * Add an optional fixed WGS84 bounding box to GetCapabilities via `GISSERVER_CAPABILITIES_DEFAULT_BBOX`, requiring `GISSERVER_CAPABILITIES_BOUNDING_BOX=False`
