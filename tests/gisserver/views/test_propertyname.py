@@ -74,9 +74,16 @@ class TestPropertyName:
         if settings.GISSERVER_USE_DB_RENDERING:
             # https://code.djangoproject.com/ticket/34882
             options = ", 0" if django.VERSION >= (5, 0) else ""
-            location_sql = f'ST_AsGeoJSON("test_gisserver_restaurant"."location", 15{options}) AS "_as_db_geojson"'
+            selected_fields_sql = (
+                ' "test_gisserver_restaurant"."rating",'
+                f' ST_AsGeoJSON("test_gisserver_restaurant"."location", 15{options})'
+                ' AS "_as_db_geojson"'
+            )
         else:
-            location_sql = '"test_gisserver_restaurant"."location"::bytea'
+            selected_fields_sql = (
+                ' "test_gisserver_restaurant"."location"::bytea,'
+                ' "test_gisserver_restaurant"."rating"'
+            )
 
         # Prove that only the required fields were queried
         assert get_sql(queries) == [
@@ -84,8 +91,7 @@ class TestPropertyName:
                 "SELECT"
                 ' "test_gisserver_restaurant"."id",'
                 ' "test_gisserver_restaurant"."name",'
-                ' "test_gisserver_restaurant"."rating",'
-                f" {location_sql}"
+                f"{selected_fields_sql}"
                 ' FROM "test_gisserver_restaurant"'
                 ' ORDER BY "test_gisserver_restaurant"."id" ASC'
             ),
