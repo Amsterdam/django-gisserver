@@ -48,6 +48,7 @@ tests = [
     "ruff==0.17.6",
     "ty==0.0.112",
     "codecov==2.1.13",
+    "pre-commit>=4.7.0",
 ]
 docs = [
     "Django >= 5.2",
