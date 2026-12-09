@@ -2,7 +2,10 @@ import django
 import pytest
 from django.conf import settings
 
+from gisserver.features import FeatureType
 from tests.requests import Get, Post, Url, parametrize_response
+from tests.test_gisserver.models import Restaurant
+from tests.test_gisserver.views import PlacesWFSView
 from tests.utils import (
     WFS_20_XSD,
     XML_NS,
@@ -20,6 +23,73 @@ pytestmark = [pytest.mark.urls("tests.test_gisserver.urls")]
 @pytest.mark.django_db
 class TestPropertyName:
     """All tests for the PropertyName scenarios"""
+
+    @parametrize_response(
+        Get(
+            lambda: "?SERVICE=WFS&REQUEST=GetFeature&VERSION=2.0.0&TYPENAMES=restaurant"
+            "&OUTPUTFORMAT=geojson&PROPERTYNAME=rating"
+        ),
+        Post(
+            lambda: f"""
+                <GetFeature service="WFS" version="2.0.0" outputFormat="geojson" {XML_NS}>
+                    <Query typeNames="restaurant">
+                        <PropertyName>rating</PropertyName>
+                    </Query>
+                </GetFeature>
+                """
+        ),
+    )
+    def test_propertyname_display_field(
+        self, restaurant, bad_restaurant, monkeypatch, django_assert_num_queries, response
+    ):
+        """Fetch the display field even when it is not part of the requested properties."""
+        monkeypatch.setattr(
+            PlacesWFSView,
+            "feature_types",
+            [
+                FeatureType(
+                    Restaurant.objects.all(),
+                    fields="__all__",
+                    display_field_name="name",
+                )
+            ],
+        )
+
+        with django_assert_num_queries(1) as queries:
+            res = response()
+            content = read_response(res)
+
+        assert res.status_code == 200, content
+        assert res["content-type"] == "application/geo+json; charset=utf-8", content
+        data = read_json(content)
+        assert data["numberMatched"] == 2
+        assert data["numberReturned"] == 2
+        assert [
+            (feature["geometry_name"], feature["properties"]) for feature in data["features"]
+        ] == [
+            (restaurant.name, {"rating": restaurant.rating}),
+            (bad_restaurant.name, {"rating": bad_restaurant.rating}),
+        ]
+
+        if settings.GISSERVER_USE_DB_RENDERING:
+            # https://code.djangoproject.com/ticket/34882
+            options = ", 0" if django.VERSION >= (5, 0) else ""
+            location_sql = f'ST_AsGeoJSON("test_gisserver_restaurant"."location", 15{options}) AS "_as_db_geojson"'
+        else:
+            location_sql = '"test_gisserver_restaurant"."location"::bytea'
+
+        # Prove that only the required fields were queried
+        assert get_sql(queries) == [
+            (
+                "SELECT"
+                ' "test_gisserver_restaurant"."id",'
+                ' "test_gisserver_restaurant"."name",'
+                ' "test_gisserver_restaurant"."rating",'
+                f" {location_sql}"
+                ' FROM "test_gisserver_restaurant"'
+                ' ORDER BY "test_gisserver_restaurant"."id" ASC'
+            ),
+        ]
 
     @parametrize_response(
         Get(

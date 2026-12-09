@@ -294,7 +294,7 @@ class FeatureProjection:
         This excludes M2M fields because those are not part of the local model data.
         """
         if self.property_names is not None:
-            return [
+            only_fields = [
                 # TODO: While ORM rel__child paths can be passed to .only(),
                 # these may not be accurately applied to foreign keys yet.
                 # Also, this is bypassed by our generated Prefetch() objects.
@@ -302,6 +302,10 @@ class FeatureProjection:
                 for xpath_match in self.xpath_matches
                 if not xpath_match.is_many or xpath_match.child.is_array
             ]
+            display_field_name = self.feature_type.display_field_name
+            if display_field_name and display_field_name not in only_fields:
+                only_fields.append(display_field_name)
+            return only_fields
         else:
             # Also limit the queryset to the actual fields that are shown.
             # No need to request more data
