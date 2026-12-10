@@ -11,7 +11,7 @@ services:
       retries: 10
       start_period: 5s
     ports:
-      - "15432:5432"
+      - "5445:5432"
     environment:
       POSTGRES_DB: gisserver_example
       POSTGRES_USER: postgres
@@ -22,7 +22,7 @@ services:
     build:
       context: .
     ports:
-      - "8000:8000"
+      - "8045:8000"
     links:
       - database
     depends_on:
