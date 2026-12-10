@@ -25,9 +25,10 @@ For more details, see: <https://django-gisserver.readthedocs.io/>
 ## Test drive
 
 * Run `docker compose up`.
-* Open http://localhost:8000/ to see this works.
-* Connect to http://localhost:8000/wfs/ in your GIS client (e.g. QGis) and zoom to Amsterdam.
+* Open http://localhost:8045/ to see this works.
+* Connect to http://localhost:8045/wfs/ in your GIS client (e.g. QGis) and zoom to Amsterdam.
 * Add more data on the map using the Django admin, username and password are both "admin".
+* PostgreSQL is available on host port `5445`.
 
 ## Quickstart
 
