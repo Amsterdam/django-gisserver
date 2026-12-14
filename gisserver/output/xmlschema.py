@@ -49,8 +49,11 @@ class XmlSchemaRenderer(XmlOutputRenderer):
         xmlns_attrib = self.render_xmlns_attributes()
 
         # Allow targetNamespace to be unprefixed by self.node_to_qname().
-        target_namespace = self.feature_types[0].xml_namespace
-        self.app_namespaces[target_namespace] = ""  # no "app:element" but "element"
+        try:
+            target_namespace = self.feature_types[0].xml_namespace
+            self.app_namespaces[target_namespace] = ""  # no "app:element" but "element"
+        except IndexError:
+            target_namespace = None
 
         self.output = output = StringIO()
         output.write(
@@ -59,7 +62,12 @@ class XmlSchemaRenderer(XmlOutputRenderer):
    targetNamespace="{target_namespace}"
    elementFormDefault="qualified" version="0.1">
 
-"""
+        """ if target_namespace else
+            f"""<?xml version='1.0' encoding="UTF-8" ?>
+<schema {xmlns_attrib}
+   elementFormDefault="qualified" version="0.1">
+
+        """
         )
         output.write(self.render_imports())
         output.write("\n")
