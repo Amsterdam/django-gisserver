@@ -100,7 +100,8 @@ class KVPRequest:
 
     def parse_qname(self, value) -> str:
         """Convert the value to an XML fully qualified name."""
-        return parse_qname(value, self.ns_aliases)
+        with wrap_parser_errors(value, locator=value):
+            return parse_qname(value, self.ns_aliases)
 
     def split_parameter_lists(self) -> list[KVPRequest]:
         """Split the parameter lists into individual requests.
