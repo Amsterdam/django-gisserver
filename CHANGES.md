@@ -1,3 +1,7 @@
+# 2026-12-22 (2.7.3)
+
+* Security patch
+
 # 2026-12-14 (2.7.2)
 
 * Fix an issue when requesting an invalid featurename in the `TYPENAMES` parameter.

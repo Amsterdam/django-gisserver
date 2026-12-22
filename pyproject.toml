@@ -1,6 +1,6 @@
 [project]
 name = "django-gisserver"
-version = "2.7.2"
+version = "2.7.3"
 description = "Django speaking WFS 2.0 (exposing GeoDjango model fields)"
 readme = "README.md"
 license = "MPL-2.0"
@@ -55,6 +55,7 @@ docs = [
     "sphinxcontrib-django >= 2.5",
     "myst-parser >= 4.0.1",
     "psycopg2-binary >= 2.9.11",
+    "docutils==0.23.1 ; python_full_version >= '3.13'",
 ]
 
 [project.urls]
