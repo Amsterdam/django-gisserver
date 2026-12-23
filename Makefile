@@ -17,7 +17,7 @@ install:       ## Install the package
 	then echo "uv not found, installing..." \
 	&& curl -LsSf https://astral.sh/uv/install.sh | sh; \
 	fi
-	uv sync --all-extras --group tests
+	uv sync --all-groups --no-group orjson
 	uv run pre-commit install
 
 ##

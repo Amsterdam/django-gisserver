@@ -16,7 +16,7 @@ RUN apt-get update \
 # Install dependencies first (so layer is cached for fast rebuilds)
 WORKDIR /host/
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-install-project \
+RUN uv sync --locked --no-install-project --all-groups --no-group orjson \
       && curl -o /tmp/provinces.geojson 'https://cartomap.github.io/nl/wgs84/provincie_2025.geojson'
 
 # Install app, allow to be overwritten with a volume.
