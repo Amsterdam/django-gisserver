@@ -30,17 +30,20 @@ classifiers = [
 
 dependencies = [
     "Django >= 5.2",
+    "django-environ >= 0.14.0",
     "defusedxml >= 0.7.1",
     "lru_dict >= 1.4.1",
-    "orjson >= 3.11.5",
     "pyproj >= 3.7.1",
+    "meteorjson[orjson] >= 3.12,<4",
+    "psycopg2-binary >= 2.9.11",
 ]
+
+[tool.uv]
+exclude-dependencies = ["orjson"]
 
 [dependency-groups]
 tests = [
-    "django-environ >= 0.14.0",
     "django-coverage-plugin >= 3.2.2",
-    "psycopg2-binary >= 2.9.11",
     "lxml >= 6.0.2",
     "pytest >= 9.1.1",
     "pytest-django >= 4.14.0",
