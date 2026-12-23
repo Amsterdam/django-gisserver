@@ -1,6 +1,6 @@
 [project]
 name = "django-gisserver"
-version = "2.7.3"
+version = "2.7.4"
 description = "Django speaking WFS 2.0 (exposing GeoDjango model fields)"
 readme = "README.md"
 license = "MPL-2.0"
@@ -34,12 +34,9 @@ dependencies = [
     "defusedxml >= 0.7.1",
     "lru_dict >= 1.4.1",
     "pyproj >= 3.7.1",
-    "meteorjson[orjson] >= 3.12,<4",
+    "meteorjson[orjson] == 3.13.0",
     "psycopg2-binary >= 2.9.11",
 ]
-
-[tool.uv]
-exclude-dependencies = ["orjson"]
 
 [dependency-groups]
 tests = [
@@ -60,6 +57,10 @@ docs = [
     "psycopg2-binary >= 2.9.11",
     "docutils==0.23.1 ; python_full_version >= '3.13'",
 ]
+
+# For Dependabot tracking only; excluded from production
+# Replace meteorjson with orjson when CVE's are patched
+orjson = ["orjson==3.13.0"]
 
 [project.urls]
 Homepage = "https://github.com/amsterdam/django-gisserver"

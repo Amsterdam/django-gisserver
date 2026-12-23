@@ -1,3 +1,7 @@
+# 2026-12-23 (2.7.4)
+
+* Security patch
+
 # 2026-12-22 (2.7.3)
 
 * Security patch
