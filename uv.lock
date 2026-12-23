@@ -396,15 +396,13 @@ wheels = [
 
 [[package]]
 name = "django-gisserver"
-version = "2.7.4"
+version = "2.7.4.post1"
 source = { editable = "." }
 dependencies = [
     { name = "defusedxml" },
     { name = "django" },
-    { name = "django-environ" },
     { name = "lru-dict" },
     { name = "meteorjson", extra = ["orjson"] },
-    { name = "psycopg2-binary" },
     { name = "pyproj", version = "3.7.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "pyproj", version = "3.8.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
@@ -423,8 +421,10 @@ orjson = [
 tests = [
     { name = "codecov" },
     { name = "django-coverage-plugin" },
+    { name = "django-environ" },
     { name = "lxml" },
     { name = "pre-commit" },
+    { name = "psycopg2-binary" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-django" },
@@ -436,10 +436,8 @@ tests = [
 requires-dist = [
     { name = "defusedxml", specifier = ">=0.7.1" },
     { name = "django", specifier = ">=5.2" },
-    { name = "django-environ", specifier = ">=0.14.0" },
     { name = "lru-dict", specifier = ">=1.4.1" },
     { name = "meteorjson", extras = ["orjson"], specifier = "==3.13.0" },
-    { name = "psycopg2-binary", specifier = ">=2.9.11" },
     { name = "pyproj", specifier = ">=3.7.1" },
 ]
 
@@ -455,8 +453,10 @@ orjson = [{ name = "orjson", specifier = "==3.13.0" }]
 tests = [
     { name = "codecov", specifier = "==2.1.13" },
     { name = "django-coverage-plugin", specifier = ">=3.2.2" },
+    { name = "django-environ", specifier = ">=0.14.0" },
     { name = "lxml", specifier = ">=6.0.2" },
     { name = "pre-commit", specifier = ">=4.7.0" },
+    { name = "psycopg2-binary", specifier = ">=2.9.11" },
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "pytest-django", specifier = ">=4.14.0" },

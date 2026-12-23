@@ -1,6 +1,6 @@
 [project]
 name = "django-gisserver"
-version = "2.7.4"
+version = "2.7.4.post1"
 description = "Django speaking WFS 2.0 (exposing GeoDjango model fields)"
 readme = "README.md"
 license = "MPL-2.0"
@@ -30,17 +30,17 @@ classifiers = [
 
 dependencies = [
     "Django >= 5.2",
-    "django-environ >= 0.14.0",
     "defusedxml >= 0.7.1",
     "lru_dict >= 1.4.1",
     "pyproj >= 3.7.1",
     "meteorjson[orjson] == 3.13.0",
-    "psycopg2-binary >= 2.9.11",
 ]
 
 [dependency-groups]
 tests = [
     "django-coverage-plugin >= 3.2.2",
+    "django-environ >= 0.14.0",
+    "psycopg2-binary >= 2.9.11",
     "lxml >= 6.0.2",
     "pytest >= 9.1.1",
     "pytest-django >= 4.14.0",
