@@ -6,7 +6,7 @@ from doctest import Example
 from functools import lru_cache
 from pathlib import Path
 
-import orjson
+import meteorjson as orjson
 from django.http.response import HttpResponseBase
 from lxml import etree
 from lxml.doctestcompare import PARSE_XML, LXMLOutputChecker

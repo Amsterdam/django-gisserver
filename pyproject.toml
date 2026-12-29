@@ -1,6 +1,6 @@
 [project]
 name = "django-gisserver"
-version = "2.7.4.post1"
+version = "2.7.4.post2"
 description = "Django speaking WFS 2.0 (exposing GeoDjango model fields)"
 readme = "README.md"
 license = "MPL-2.0"
@@ -33,7 +33,7 @@ dependencies = [
     "defusedxml >= 0.7.1",
     "lru_dict >= 1.4.1",
     "pyproj >= 3.7.1",
-    "meteorjson[orjson] == 3.13.0",
+    "meteorjson == 3.13.0",
 ]
 
 [dependency-groups]
