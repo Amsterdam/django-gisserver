@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from io import BytesIO
 
-import orjson
+import meteorjson as orjson
 from django.contrib.gis.db.models.functions import AsGeoJSON
 from django.contrib.gis.gdal import AxisOrder
 from django.db import models

@@ -1,3 +1,7 @@
+# 2026-12-29 (2.7.4.post2)
+
+* Fix possible import failure
+
 # 2026-12-23 (2.7.4.post1)
 
 * Small fix in project dependencies
